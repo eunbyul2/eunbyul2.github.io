@@ -93,7 +93,7 @@ Cilium은 Networking, Security, Observability를 제공하는 모듈형 플랫�
 
 Cilium의 기본적인 역할은 Kubernetes의 Network Fabric으로 동작하는 것이다. Network Fabric은 여러 노드와 워크로드를 연결하는 네트워크 기반 구조를 의미한다.
 
-![Figure 1-1. Cilium as a network fabric](./assets/figure-1-1.png)
+![Figure 1-1. Cilium as a network fabric](/img/study-Cilium_Up_Running/figure-1-1.png)
 
 - Intranode Communication: 동일한 노드에 존재하는 Pod 간 통신. 일반적으로 노드 내부에서 처리된다.
 - Internode Communication: 서로 다른 노드에 존재하는 Pod 간 통신. 기반 네트워크를 통해 패킷을 전달한다.
@@ -116,7 +116,7 @@ Kubernetes 내부 애플리케이션을 외부에서 접근할 수 있도록 하
 
 Cilium은 Ingress와 Gateway API를 모두 지원하며, L7 처리에는 Envoy Proxy를 활용한다.
 
-![Figure 1-2. Cilium Gateway API support](./assets/figure-1-2.png)
+![Figure 1-2. Cilium Gateway API support](/img/study-Cilium_Up_Running/figure-1-2.png)
 
 교재의 그림에서는 다음과 같은 트래픽 처리 방식을 보여준다.
 
@@ -136,7 +136,7 @@ Service Mesh는 서비스 간 통신에 필요한 암호화, 로드밸런싱, �
 
 기존 Service Mesh는 각 애플리케이션 Pod에 Envoy와 같은 Proxy를 Sidecar Container로 추가하는 방식이 일반적이었다. 이 방식은 Pod 수가 증가할수록 리소스 사용량과 운영 복잡성이 증가할 수 있다.
 
-![Figure 1-3. The sidecarless service mesh model](./assets/figure-1-3.png)
+![Figure 1-3. The sidecarless service mesh model](/img/study-Cilium_Up_Running/figure-1-3.png)
 
 | 구분 | Sidecar 방식 | Cilium Sidecarless 방식 |
 | --- | --- | --- |
@@ -154,8 +154,7 @@ Cilium은 가능한 L3/L4 처리를 eBPF Datapath에서 수행하고, L7 처리�
 
 Cluster Mesh는 클러스터 간 연결성, Service Discovery 및 East-West Load Balancing을 제공한다.
 
-![Figure 1-4. Multicluster networking with Cilium Cluster Mesh](./assets/figure-1-4.png)
-
+![Figure 1-4. Multicluster networking with Cilium Cluster Mesh](/img/study-Cilium_Up_Running/figure-1-4.png)
 
 교재의 그림에서는 Cluster 2의 Backend에 장애가 발생했을 때 Cluster 1의 정상 Backend로 요청을 전달하는 Failover 구조를 보여준다. 이를 위해서는 서비스 공유 및 적절한 Affinity 설정이 필요하다.
 
@@ -167,7 +166,7 @@ Kubernetes 내부 애플리케이션에 외부 네트워크에서 접근하려�
 
 Cilium은 BGP(Border Gateway Protocol)를 통해 외부 Router 또는 ToR(Top-of-Rack) 장비에 Service IP 등의 경로 정보를 광고할 수 있다.
 
-![Figure 1-5. Cilium's built-in BGP support](./assets/figure-1-5.png)
+![Figure 1-5. Cilium's built-in BGP support](/img/study-Cilium_Up_Running/figure-1-5.png)
 
 그림에서는 Node 1과 Node 2가 외부 Router에 `172.18.255.200/32`, `172.18.255.201/32`의 경로를 광고한다. 실제 Backend는 Node 3과 Node 4에 존재한다.
 
@@ -195,7 +194,7 @@ Cilium은 보안 관련 Kubernetes Label 집합을 기반으로 Security Identit
 
 Cilium은 IPsec 또는 WireGuard를 이용한 Transparent Encryption을 지원한다.
 
-![Figure 1-6. Cilium Transparent Encryption](./assets/figure-1-6.png)
+![Figure 1-6. Cilium Transparent Encryption](/img/study-Cilium_Up_Running/figure-1-6.png)
 
 서로 다른 노드에 존재하는 Frontend와 Backend가 통신할 때 송신 노드에서 트래픽을 암호화하고, 수신 노드에서 복호화한다.
 
