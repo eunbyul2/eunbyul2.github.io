@@ -1,6 +1,6 @@
 ---
 title: "웹 서버 접속 장애의 체계적인 트러블슈팅과 재발 방지"
-date: 2026-12-01 20:00:00 +0900
+date: 2026-11-30 22:40:00 +0900
 categories: [Infrastructure, Troubleshooting]
 tags: [Linux, Network, SRE, HTTP, TCP, Troubleshooting, Monitoring]
 published: true
