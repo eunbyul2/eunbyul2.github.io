@@ -463,19 +463,3 @@ IPv6 Only 환경에서는 외부 Container Registry, API Endpoint 등의 IPv6 �
 Host Scope와 Cluster Pool의 핵심적인 차이는 Node별 CIDR을 누가 할당하는지에 있다. Multi-Pool은 이를 확장하여 하나의 Node에 여러 Pool의 CIDR을 공급하고 필요한 주소 공간을 동적으로 할당하는 방식이다.
 
 운영 환경에서 IPAM Mode를 선택할 때는 Cluster 규모, Node별 Pod 밀도, 전체 주소 공간, Underlay Network와의 주소 중복, Tenant별 주소 구분 필요 여부를 함께 고려해야 한다. IPAM 전환은 일반적인 설정 변경과 달리 기존 주소 및 Routing 상태에 영향을 줄 수 있으므로 해당 버전에서 문서화된 Migration 절차를 확인해야 한다.
-
-## References
-
-- Cilium: Up & Running, Chapter 4 — IP Address Management
-- [Cilium IP Address Management](https://docs.cilium.io/en/stable/network/concepts/ipam/)
-- [Kubernetes Host Scope](https://docs.cilium.io/en/stable/network/concepts/ipam/kubernetes/)
-- [Cluster Scope](https://docs.cilium.io/en/stable/network/concepts/ipam/cluster-pool/)
-- [Multi-Pool IPAM](https://docs.cilium.io/en/stable/network/concepts/ipam/multi-pool/)
-- [CRD-Backed IPAM](https://docs.cilium.io/en/stable/network/concepts/ipam/crd/)
-- [AWS ENI](https://docs.cilium.io/en/stable/network/concepts/ipam/eni/)
-- [Helm Reference](https://docs.cilium.io/en/stable/helm-reference/)
-- [Kubernetes IPv4/IPv6 Dual Stack](https://kubernetes.io/docs/concepts/services-networking/dual-stack/)
-- [RFC 3849 — IPv6 Address Prefix Reserved for Documentation](https://www.rfc-editor.org/rfc/rfc3849)
-- [RFC 9637 — Expanding the IPv6 Documentation Space](https://www.rfc-editor.org/rfc/rfc9637)
-
-*그림은 교재의 동작 원리와 Cilium 공식 문서를 바탕으로 재구성했으며, 명령어 출력은 교재 및 설명용 예시이다.*
