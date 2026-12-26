@@ -1,4 +1,13 @@
-# [Cilium] Chapter 5. The Cilium Datapath
+---
+layout: post
+title: "[Cilium: Up & Running] Chapter 5: The Cilium Datapath"
+date: 2026-12-26 18:40:00 +0900
+categories: [Kubernetes, Cilium]
+tags: [Cilium, Kubernetes, Datapath, eBPF, VXLAN, Geneve, Routing]
+published: true
+---
+
+# Chapter 5. The Cilium Datapath
 
 ## 1. Overview
 
@@ -6,7 +15,7 @@ Chapter 4에서는 IPAM을 통해 Pod IP와 Node별 PodCIDR이 할당되는 방�
 
 Cilium Datapath는 Linux Kernel과 eBPF를 활용하여 패킷 처리, 라우팅, 전달 및 네트워크 정책 적용을 수행하는 영역이다.
 
-![Figure 5-1. Intranode versus internode communication](Cilium-Chapter05-images/figure-5-1.png)
+![Figure 5-1. Intranode versus internode communication]({{ '/img/study-Cilium_Up_Running/figure-5-1.png' | relative_url }})
 
 *Figure 5-1. Intranode versus internode communication*
 
@@ -25,7 +34,7 @@ Network Namespace는 Linux Kernel에서 네트워크 리소스를 논리적으�
 
 Veth(Virtual Ethernet)는 두 개의 가상 Ethernet Interface가 한 쌍으로 구성된 장치이다. 한쪽 Interface에서 송신한 패킷은 반대쪽 Interface에서 수신된다.
 
-![Figure 5-2. High-level view of container networking](Cilium-Chapter05-images/figure-5-2.png)
+![Figure 5-2. High-level view of container networking]({{ '/img/study-Cilium_Up_Running/figure-5-2.png' | relative_url }})
 
 *Figure 5-2. High-level view of container networking*
 
@@ -86,7 +95,7 @@ docker exec kind-worker ip address
 
 각 Interface의 Index와 Peer Index를 비교하면 Pod와 Host 사이의 Veth Pair를 확인할 수 있다.
 
-![Figure 5-3. Intranode pod-to-pod connectivity](Cilium-Chapter05-images/figure-5-3.png)
+![Figure 5-3. Intranode pod-to-pod connectivity]({{ '/img/study-Cilium_Up_Running/figure-5-3.png' | relative_url }})
 
 *Figure 5-3. Intranode pod-to-pod connectivity*
 
@@ -157,7 +166,7 @@ Native Routing은 별도의 터널 헤더를 추가하지 않고 기존 네트�
 
 각 Node가 다른 Node의 PodCIDR에 대한 경로를 가지고 있거나, 기반 네트워크가 PodCIDR을 라우팅할 수 있어야 한다.
 
-![Figure 5-4. Native routing mode](Cilium-Chapter05-images/figure-5-4.png)
+![Figure 5-4. Native routing mode]({{ '/img/study-Cilium_Up_Running/figure-5-4.png' | relative_url }})
 
 *Figure 5-4. Native routing mode*
 
@@ -265,7 +274,7 @@ VXLAN(Virtual Extensible LAN)은 Ethernet Frame을 UDP 패킷 내부에 캡슐�
 
 VXLAN은 24bit VNI(VXLAN Network Identifier)를 사용하여 약 1,677만 개의 식별자를 표현할 수 있다. 기존 VLAN의 VID는 12bit이다.
 
-![Figure 5-5. Encapsulation routing mode](Cilium-Chapter05-images/figure-5-5.png)
+![Figure 5-5. Encapsulation routing mode]({{ '/img/study-Cilium_Up_Running/figure-5-5.png' | relative_url }})
 
 *Figure 5-5. Encapsulation routing mode*
 
@@ -278,7 +287,7 @@ docker exec kind-worker ip address show cilium_vxlan
 
 #### VXLAN Packet Format
 
-![Figure 5-6. VXLAN encapsulation](Cilium-Chapter05-images/figure-5-6.png)
+![Figure 5-6. VXLAN encapsulation]({{ '/img/study-Cilium_Up_Running/figure-5-6.png' | relative_url }})
 
 *Figure 5-6. VXLAN encapsulation*
 
@@ -344,7 +353,7 @@ cilium-dbg bpf ipcache list
 
 #### Geneve Packet Format
 
-![Figure 5-7. Geneve encapsulation](Cilium-Chapter05-images/figure-5-7.png)
+![Figure 5-7. Geneve encapsulation]({{ '/img/study-Cilium_Up_Running/figure-5-7.png' | relative_url }})
 
 *Figure 5-7. Geneve encapsulation*
 
